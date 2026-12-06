@@ -1,0 +1,46 @@
+{
+  "rpc": "https://sepolia-rpc.giwa.io",
+  "explorer": "https://sepolia-explorer.giwa.io",
+  "pool": "0x1EF92A6a9BB4bBed2b385Dd5E688F88e7965BCf8",
+  "router": "0x4FC91b90087288520A7bB4aA7Ab5441bb4E9C496",
+  "weth": "0x4200000000000000000000000000000000000006",
+  "tamm": "0x10B3Cc2fc981277Ada576891CF649D0ABA768B06",
+  "catalog": {
+    "chainId": 91342,
+    "slot": "v4-auto-route-20260917",
+    "sourceCommit": "258e87b608b8f998e550142531d108e21c7282f6",
+    "launchFactory": "0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA",
+    "configRegistry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+    "protocolVersion": 4
+  },
+  "blockNumber": "43189554",
+  "poolState": {
+    "baseToken": "0x10B3Cc2fc981277Ada576891CF649D0ABA768B06",
+    "quoteToken": "0x4200000000000000000000000000000000000006",
+    "currentFeeBps": 100,
+    "reserveBase": "867543212776",
+    "reserveQuote": "3154703965973913841661"
+  },
+  "tammToken": {
+    "address": "0x10B3Cc2fc981277Ada576891CF649D0ABA768B06",
+    "name": "tAmm Coin",
+    "symbol": "tAMM",
+    "decimals": 6
+  },
+  "quote": {
+    "amountInEth": "0.01",
+    "amountInRaw": "10000000000000000",
+    "amountOutRaw": "2722490",
+    "amountOutFormatted": "2.72249",
+    "minOutRaw": "2708877",
+    "slippageBps": 50
+  },
+  "swapPlan": {
+    "to": "0x4FC91b90087288520A7bB4aA7Ab5441bb4E9C496",
+    "valueRaw": "10000000000000000",
+    "dataPrefix": "0xdb73c03900000000",
+    "dataLength": 330,
+    "deadline": "1796535271"
+  },
+  "status": "LIVE_READS_OK"
+}
