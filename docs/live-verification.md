@@ -87,21 +87,42 @@ read with the SDK's `arlV5PoolAbi`:
   present in the shipped client bundles. Server stopped after the test;
   no dev/prod server was left running.
 
+### 8. Live wallet swap — end-to-end proof (owner, 2026-12-06 13:17 WIB)
+- Site: https://emberpad-live-rino-159a.vercel.app (Vercel production,
+  deployment dpl_CnXJpDL7zLtqhjQbQk2dKHDmmJZe, commit 775b8de2)
+- Wallet: Bitget Wallet (injected EIP-6963), address
+  `0xfafde15b0b2b7e265e65cee0e3a7bf27ef752556` (0xfafd...2556)
+- Swap: **0.01 ETH → 2.709534 $tAMM**, quoted 2.709498 $tAMM, min-out
+  2.69595 $tAMM at 0.5% slippage, pool fee 100 bps
+- Hash: `0x66505b9f7b5da247e280b5919135f4b9999ea3e893ef15a4da80baf2b92eceff`
+- Receipt verified independently via GIWA Sepolia RPC
+  (`eth_getTransactionReceipt` / `eth_getTransactionByHash`):
+  status **0x1 (success)**, block **43192709**, gas used **252709**,
+  from `0xfafd...2556`, to router
+  `0x4FC91b90087288520A7bB4aA7Ab5441bb4E9C496`, value 0.01 ETH,
+  chainId 91342, input `0xdb73c039…` (pool
+  `0x1EF92A6a9BB4bBed2b385Dd5E688F88e7965BCf8`)
+- $tAMM Transfer log (pool → user): **2,709,534 raw = 2.709534 $tAMM**,
+  exactly matching the app's balance-delta reconciliation
+- $tAMM balance after: **2,710,090 raw = 2.71009 $tAMM** (was 556 raw
+  before this swap); ETH balance at quote time 0.654827940459790373 ETH
+- Explorer: https://sepolia-explorer.giwa.io/tx/0x66505b9f7b5da247e280b5919135f4b9999ea3e893ef15a4da80baf2b92eceff
+- Note: adding GIWA Sepolia in Bitget Wallet looped once (Add → "Added"
+  → connect prompt again); tapping Connect wallet in the Bitget prompt
+  completed the connection. WalletConnect QR is still not configured.
+
 ## NOT verified (honest gaps)
 
-- **No wallet transaction has been submitted.** No swap hash, no receipt,
-  no received $tAMM yet — that needs the owner's wallet + test ETH.
-  The swap flow in the app is fully wired (quote → review → sign →
-  receipt → balance-delta reconciliation), but its end-to-end proof is
-  pending the owner step in the README.
+- **Live swap is now proven end-to-end** (see §8 above).
 - **No live token creation / graduation.** No qualified Config exists
   (Config #6 blocked; see SETUP_REQUIRED.md). `/create` is an honest
   status page, not a working launch flow.
 - **No TradingView Advanced Charts.** Lightweight Charts only; no indexed
   trade history exists to feed a datafeed.
 - **No WalletConnect.** Injected/EIP-6963 wallets only.
-- **No deployment.** Nothing has been pushed to Vercel/Netlify or
-  submitted to Ammora. The public demo site
+- **Deployed (2026-12-06 13:07 WIB).** Vercel production
+  https://emberpad-live-rino-159a.vercel.app, SSO protection disabled
+  so it is public. **Not yet submitted to Ammora.** The public demo site
   (https://muse.ai/s/emberpad-website-xzt6xtxq0xy0xkxyz/jiu7eYwZ1oqBTjMG9bcTfgMIzhLDi7K0n2qpanB8KO4)
   is the separate DEMO build and is not this repo.
 
